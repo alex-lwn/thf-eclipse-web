@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-/** Serve parent dir so the app is reachable under /thf-eclipse-web/ (Pages path). */
+/** Serve the staged Pages tree under /thf-eclipse-web/ (same files as deploy). */
 export default defineConfig({
   testDir: './e2e',
   timeout: 30_000,
@@ -12,7 +12,7 @@ export default defineConfig({
     headless: true,
   },
   webServer: {
-    command: 'npx --yes serve .. -l 4173',
+    command: 'bash scripts/serve-staged.sh',
     cwd: '.',
     url: 'http://127.0.0.1:4173/thf-eclipse-web/',
     reuseExistingServer: !process.env.CI,

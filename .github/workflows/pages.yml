@@ -37,11 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Stage static site
-        run: |
-          mkdir -p _site/src _site/data
-          cp index.html info.html info.css app.js styles.css _site/
-          cp src/*.js _site/src/
-          cp data/* _site/data/
+        run: bash scripts/stage-site.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

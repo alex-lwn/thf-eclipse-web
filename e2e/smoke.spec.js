@@ -37,4 +37,35 @@ test.describe('mock location smoke', () => {
     });
     await expect(chip).toHaveText('Location unavailable');
   });
+
+  test('staged Pages assets are present', async ({ request }) => {
+    for (const path of [
+      './',
+      './app.js',
+      './styles.css',
+      './info.html',
+      './info.css',
+      './src/geo.js',
+      './src/location.js',
+      './src/map.js',
+      './data/regions.geojson',
+      './data/last-visible-minutes.png',
+      './data/region-4-ray-profile.png',
+    ]) {
+      const res = await request.get(path);
+      expect(res.ok(), `${path} -> ${res.status()}`).toBeTruthy();
+    }
+  });
+
+  test('info page loads from footer link', async ({ page }) => {
+    await page.goto('./?mock=1');
+    await page.getByRole('link', { name: 'How these areas were derived' }).click();
+    // `serve` may rewrite info.html → /info
+    await expect(page).toHaveURL(/\/info(\.html)?$/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    // Image may be lazy/offscreen; asset presence is covered by the staging test.
+    await expect(
+      page.locator('img[src*="region-4-ray-profile"]'),
+    ).toHaveCount(1);
+  });
 });

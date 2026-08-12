@@ -9,9 +9,10 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
+    "stage": "bash scripts/stage-site.sh",
     "e2e": "playwright test",
     "start": "serve -l 4173",
-    "pages:serve": "serve -l 4173"
+    "pages:serve": "npm run stage && serve _site -l 4173"
   },
   "devDependencies": {
     "@playwright/test": "^1.54.2",
