@@ -1,0 +1,111 @@
+{
+  "notes": "Golden points for evaluateStatus. Distances are integer meters (equirectangular); Vitest allows ±2 m.",
+  "points": [
+    {
+      "id": "r4_inside",
+      "lat": 52.4716583596559,
+      "lon": 13.418758970921113,
+      "accuracyM": 5,
+      "expect": {
+        "state": "inside",
+        "regionId": 4,
+        "rank": 1,
+        "distanceM": 0,
+        "message": "In recommended area R4"
+      }
+    },
+    {
+      "id": "r2_inside",
+      "lat": 52.46699114113388,
+      "lon": 13.405971216006437,
+      "expect": {
+        "state": "inside",
+        "regionId": 2,
+        "rank": 2,
+        "distanceM": 0
+      }
+    },
+    {
+      "id": "r2_part2_inside",
+      "lat": 52.46674222202459,
+      "lon": 13.408106181544788,
+      "expect": {
+        "state": "inside",
+        "regionId": 2,
+        "rank": 2,
+        "distanceM": 0
+      }
+    },
+    {
+      "id": "r3_inside",
+      "lat": 52.47095241682265,
+      "lon": 13.413042323266328,
+      "expect": {
+        "state": "inside",
+        "regionId": 3,
+        "rank": 3,
+        "distanceM": 0
+      }
+    },
+    {
+      "id": "r1_inside",
+      "lat": 52.46900983767191,
+      "lon": 13.408989959032207,
+      "expect": {
+        "state": "inside",
+        "regionId": 1,
+        "rank": 4,
+        "distanceM": 0
+      }
+    },
+    {
+      "id": "r4_boundary",
+      "lat": 52.471702309976315,
+      "lon": 13.418683779321086,
+      "expect": {
+        "state": "inside",
+        "regionId": 4,
+        "rank": 1,
+        "distanceM": 0
+      }
+    },
+    {
+      "id": "r4_near_outside",
+      "lat": 52.47142134676522,
+      "lon": 13.420324708062578,
+      "accuracyM": 50,
+      "expect": {
+        "state": "uncertain",
+        "regionId": 4,
+        "rank": 1,
+        "distanceM": 11,
+        "message": "Likely near R4 (~11 m)"
+      }
+    },
+    {
+      "id": "r4_near_outside_no_accuracy",
+      "lat": 52.47142134676522,
+      "lon": 13.420324708062578,
+      "expect": {
+        "state": "outside",
+        "regionId": 4,
+        "rank": 1,
+        "distanceM": 11,
+        "message": "Outside — nearest R4 (~11 m)"
+      }
+    },
+    {
+      "id": "far_outside",
+      "lat": 52.48,
+      "lon": 13.43,
+      "accuracyM": 10,
+      "expect": {
+        "state": "outside",
+        "regionId": 4,
+        "rank": 1,
+        "distanceM": 1144,
+        "message": "Outside — nearest R4 (~1144 m)"
+      }
+    }
+  ]
+}

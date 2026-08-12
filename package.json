@@ -1,0 +1,21 @@
+{
+  "name": "thf-eclipse-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "start": "serve -l 4173",
+    "pages:serve": "serve -l 4173"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2",
+    "serve": "^14.2.4",
+    "vitest": "^3.2.4"
+  }
+}
