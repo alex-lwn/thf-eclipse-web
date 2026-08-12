@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>How these areas were derived — Tempelhof eclipse</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="info-page">
+    <header class="top">
+      <p class="back"><a href="./">← Back to map</a></p>
+      <h1>Southeast viewing cores</h1>
+      <p class="hint">What the map shows and how it was derived</p>
+    </header>
+
+    <article class="prose">
+      <h2>What this map shows</h2>
+      <p>
+        This map marks four <strong>southeast practical viewing cores</strong>
+        on Tempelhof Field for the
+        <strong>partial solar eclipse on 12 August 2026</strong> in Berlin.
+        During the event the Sun sits low in the
+        <strong>west-northwest</strong>. The coloured outlines are
+        <strong>recommended planning zones</strong>, not a promise that every
+        spot inside stays clear.
+      </p>
+      <p>
+        Each area is a <strong>southeast slice</strong> of a larger candidate
+        zone, refined so nearby buildings and terrain are less likely to block
+        the low Sun during the late phase of the eclipse.
+      </p>
+
+      <h2>Colours and R labels</h2>
+      <p>
+        Polygons are labelled <strong>R1–R4</strong>
+        (<code>region_id</code>). Preference order is by
+        <code>practical_rank</code> (<strong>best first</strong>):
+      </p>
+      <p class="rank-line"><strong>R4 &gt; R2 &gt; R3 &gt; R1</strong></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Label</th>
+            <th>Rank</th>
+            <th>Area</th>
+            <th>Samples</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>R4</strong></td>
+            <td>1 (best)</td>
+            <td>~0.45&nbsp;ha</td>
+            <td>32</td>
+          </tr>
+          <tr>
+            <td><strong>R2</strong></td>
+            <td>2</td>
+            <td>~1.33&nbsp;ha</td>
+            <td>79</td>
+          </tr>
+          <tr>
+            <td><strong>R3</strong></td>
+            <td>3</td>
+            <td>~1.50&nbsp;ha</td>
+            <td>96</td>
+          </tr>
+          <tr>
+            <td><strong>R1</strong></td>
+            <td>4</td>
+            <td>~3.66&nbsp;ha</td>
+            <td>182</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        All four are
+        <em
+          >southeast practical cores; sampled, not guaranteed at every
+          point</em
+        >.
+      </p>
+      <p>
+        <strong>R4 and R2</strong> are the strongest choices: at every sample
+        point in those cores, some part of the Sun stays continuously visible
+        through <strong>20:34 CEST</strong>, with no
+        disappearance/reappearance events. A conservative planning cutoff
+        (3-minute margin) is <strong>20:31 CEST</strong> for both.
+      </p>
+      <p>
+        Eclipse maximum is at <strong>20:08 CEST</strong>. Approximate cutoffs
+        from the analysis:
+      </p>
+      <ul>
+        <li>
+          <strong>R4:</strong> full disk + margin through 20:28; any Sun through
+          20:34
+        </li>
+        <li>
+          <strong>R2:</strong> full disk + margin through 20:28:30; any Sun
+          through 20:34
+        </li>
+        <li>
+          <strong>R3:</strong> full disk + margin through 20:25; any Sun through
+          20:32:30; planning cutoff 20:29:30
+        </li>
+        <li>
+          <strong>R1:</strong> full disk + margin through 20:24:30; any Sun
+          through 20:30:30; planning cutoff 20:27:30;
+          <strong>7 sample points</strong> with intermediate hide/reappear
+        </li>
+      </ul>
+
+      <h2>How the areas were derived</h2>
+      <p>
+        The analysis uses Berlin’s <strong>bDOM/DGM surface model</strong> to
+        build a local <strong>skyline</strong> around Tempelhof. For each
+        sample location it traces which directions and elevations are blocked
+        by ground, buildings, and other elevated surface, then steps through
+        the eclipse timeline to see when the Sun would dip behind that skyline.
+      </p>
+      <p>
+        Starting from high-margin seed zones, each outline is the
+        <strong>connected southeast quadrant</strong>, inset
+        <strong>10&nbsp;m</strong> from the seed edge and kept
+        <strong>≥&nbsp;20&nbsp;m</strong> from modeled observer exclusions.
+        Coverage is checked with <strong>1&nbsp;m sample points</strong> in the
+        source analysis: every <strong>10&nbsp;m</strong> cell centre lies
+        within <strong>20&nbsp;m</strong> of a sample, and boundary cells are
+        sampled. That supports a
+        <strong>practical planning claim</strong> for the outlined area—not a
+        continuous proof for every square metre.
+      </p>
+
+      <h2>Limits and caveats</h2>
+      <ul>
+        <li>
+          Results apply to <strong>sampled points</strong>, not every physical
+          spot inside a polygon.
+        </li>
+        <li>
+          The model reflects the <strong>surveyed surface</strong> (terrain,
+          buildings, vegetation crowns in the bDOM), not temporary objects
+          (vehicles, scaffolding), later changes, access rules, crowds, or
+          weather.
+        </li>
+        <li>
+          <strong>R1</strong> includes sample points where the Sun briefly
+          disappears and reappears—fine for a partial glimpse, weaker for
+          uninterrupted late viewing.
+        </li>
+        <li>
+          <strong
+            >Never look at the Sun without proper eclipse filters</strong
+          >
+          (ISO&nbsp;12312-2). This map is not medical or safety advice beyond
+          that warning.
+        </li>
+      </ul>
+
+      <p class="note">
+        Update this page when <code>data/regions.geojson</code> or the
+        upstream practical GeoJSON / region summary changes.
+      </p>
+    </article>
+  </body>
+</html>

@@ -17,10 +17,31 @@ function leaflet(root = globalThis) {
 export function createMap(el, center) {
   const L = leaflet();
   const map = L.map(el, { zoomControl: true, attributionControl: true });
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+
+  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 20,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  }).addTo(map);
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  });
+
+  const satellite = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    {
+      maxZoom: 19,
+      attribution:
+        'Tiles &copy; Esri — Esri, Maxar, Earthstar Geographics, and the GIS User Community',
+    },
+  );
+
+  osm.addTo(map);
+  L.control
+    .layers(
+      { Map: osm, Satellite: satellite },
+      {},
+      { position: 'topright', collapsed: true },
+    )
+    .addTo(map);
+
   map.setView([center.lat, center.lon], center.zoom ?? 16);
   return map;
 }

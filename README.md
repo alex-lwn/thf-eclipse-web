@@ -4,9 +4,10 @@ Phone-friendly map of recommended viewing areas on Tempelhofer Feld for the 12 A
 
 ## Setup
 
-Requires Node 20+.
+Requires Node 20+ (`.nvmrc` pins **22** for local `nvm use`; GitHub Actions uses the same major).
 
 ```bash
+nvm use   # optional, if you use nvm
 npm ci
 ```
 

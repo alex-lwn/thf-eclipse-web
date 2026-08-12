@@ -133,6 +133,10 @@ body {
   max-width: 40rem;
 }
 
+.foot a {
+  color: var(--accent);
+}
+
 .region-label {
   background: transparent;
   border: 0;
@@ -155,4 +159,88 @@ body {
   .map {
     min-height: 70vh;
   }
+}
+
+/* Info page */
+.info-page .back {
+  margin: 0 0 0.45rem;
+  font-size: 0.9rem;
+}
+
+.info-page .back a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.info-page .back a:hover {
+  text-decoration: underline;
+}
+
+.prose {
+  flex: 1;
+  padding: 0.35rem 1rem 1.5rem;
+  max-width: 40rem;
+}
+
+.prose h2 {
+  margin: 1.25rem 0 0.45rem;
+  font-size: 1.15rem;
+}
+
+.prose p,
+.prose li {
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.prose p {
+  margin: 0 0 0.75rem;
+}
+
+.prose ul {
+  margin: 0 0 0.85rem;
+  padding-left: 1.2rem;
+}
+
+.prose li + li {
+  margin-top: 0.35rem;
+}
+
+.prose .rank-line {
+  font-size: 1.05rem;
+}
+
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: rgba(26, 31, 22, 0.06);
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.4rem 0.45rem;
+  border-bottom: 1px solid rgba(26, 31, 22, 0.12);
+}
+
+.prose th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.prose .note {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-style: italic;
 }
