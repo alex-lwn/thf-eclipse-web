@@ -12,6 +12,12 @@ test.describe('mock location smoke', () => {
     await expect(page.locator('#hint')).toContainText(
       'Preferred areas: R4 > R2 > R3 > R1',
     );
+    await expect(
+      page.getByRole('note', {
+        name: 'Approximate last visible time legend',
+      }),
+    ).toBeVisible();
+    await expect(page.locator('img.last-visible-overlay')).toBeVisible();
   });
 
   test('mock outside shows outside chip', async ({ page }) => {

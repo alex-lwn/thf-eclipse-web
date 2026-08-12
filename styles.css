@@ -151,6 +151,59 @@ body {
   background: #d8e0d0;
 }
 
+.last-visible-overlay {
+  image-rendering: pixelated;
+}
+
+.visibility-legend {
+  display: grid;
+  gap: 0.22rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid rgba(26, 31, 22, 0.14);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 0.76rem;
+  line-height: 1.2;
+  box-shadow: 0 2px 8px rgba(26, 31, 22, 0.12);
+  backdrop-filter: blur(6px);
+}
+
+.visibility-legend strong,
+.visibility-legend small {
+  display: block;
+}
+
+.visibility-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.visibility-legend i {
+  width: 1rem;
+  height: 0.65rem;
+  border-radius: 2px;
+}
+
+.visibility-legend i[data-band="late"] {
+  background: #ffd43b;
+}
+
+.visibility-legend i[data-band="good"] {
+  background: #51a84b;
+}
+
+.visibility-legend i[data-band="early"] {
+  background: #3d70a8;
+}
+
+.visibility-legend small {
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
 @media (min-width: 720px) {
   .top h1 {
     font-size: 1.75rem;

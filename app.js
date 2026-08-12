@@ -3,7 +3,12 @@ import {
   createLocationProvider,
   parseSearch,
 } from './src/location.js';
-import { addRegions, createMap, createUserLayer } from './src/map.js';
+import {
+  addLastVisibleOverlay,
+  addRegions,
+  createMap,
+  createUserLayer,
+} from './src/map.js';
 
 const chipEl = document.querySelector('#status-chip');
 const hintEl = document.querySelector('#hint');
@@ -84,6 +89,13 @@ async function main() {
   }
 
   map = createMap('map', { ...center, zoom: 16 });
+  addLastVisibleOverlay(map, {
+    url: './data/last-visible-minutes.png',
+    bounds: [
+      [52.465951134676416, 13.398395854485463],
+      [52.47927482730402, 13.420645999669652],
+    ],
+  });
   addRegions(map, regions);
   userLayer = createUserLayer(map);
 

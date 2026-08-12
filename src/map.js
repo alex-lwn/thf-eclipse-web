@@ -34,7 +34,7 @@ export function createMap(el, center) {
   );
 
   osm.addTo(map);
-  L.control
+  const layerControl = L.control
     .layers(
       { Map: osm, Satellite: satellite },
       {},
@@ -42,8 +42,53 @@ export function createMap(el, center) {
     )
     .addTo(map);
 
+  // Keep the control available to optional data layers without changing the
+  // public createMap return value.
+  map.thfLayerControl = layerControl;
+
   map.setView([center.lat, center.lon], center.zoom ?? 16);
   return map;
+}
+
+/**
+ * Add the pre-rendered whole-field last-visible screening raster.
+ * Bounds are [south-west, north-east] in WGS84.
+ *
+ * @param {any} map
+ * @param {{ url: string, bounds: [[number, number], [number, number]], opacity?: number }} options
+ * @returns {any}
+ */
+export function addLastVisibleOverlay(map, options) {
+  const L = leaflet();
+  const overlay = L.imageOverlay(options.url, options.bounds, {
+    opacity: options.opacity ?? 0.58,
+    interactive: false,
+    className: 'last-visible-overlay',
+  }).addTo(map);
+
+  map.thfLayerControl?.addOverlay(
+    overlay,
+    'Approx. last visible time',
+  );
+
+  const legend = L.control({ position: 'bottomleft' });
+  legend.onAdd = () => {
+    const el = L.DomUtil.create('div', 'visibility-legend');
+    el.setAttribute('role', 'note');
+    el.setAttribute('aria-label', 'Approximate last visible time legend');
+    el.innerHTML = `
+      <strong>Approx. last visible</strong>
+      <span><i data-band="late"></i>20:32–20:33</span>
+      <span><i data-band="good"></i>20:29–20:31</span>
+      <span><i data-band="early"></i>before 20:29</span>
+      <small>Solar centre · screening layer</small>
+    `;
+    L.DomEvent.disableClickPropagation(el);
+    return el;
+  };
+  legend.addTo(map);
+
+  return overlay;
 }
 
 /**
