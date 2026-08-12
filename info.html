@@ -6,167 +6,218 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>How these areas were derived — Tempelhof eclipse</title>
+    <title>Choose a viewing area — Tempelhof eclipse</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./info.css" />
   </head>
   <body class="info-page">
-    <header class="top">
+    <header class="top info-head">
       <p class="back"><a href="./">← Back to map</a></p>
-      <h1>Southeast viewing cores</h1>
-      <p class="hint">What the map shows and how it was derived</p>
+      <p class="eyebrow">12 August 2026 · Berlin</p>
+      <h1>Where should we watch?</h1>
+      <p class="hint">
+        A quick guide to the viewing map—without the geospatial homework.
+      </p>
     </header>
 
-    <article class="prose">
-      <h2>What this map shows</h2>
-      <p>
-        This map marks four <strong>southeast practical viewing cores</strong>
-        on Tempelhof Field for the
-        <strong>partial solar eclipse on 12 August 2026</strong> in Berlin.
-        During the event the Sun sits low in the
-        <strong>west-northwest</strong>. The coloured outlines are
-        <strong>recommended planning zones</strong>, not a promise that every
-        spot inside stays clear.
-      </p>
-      <p>
-        Each area is a <strong>southeast slice</strong> of a larger candidate
-        zone, refined so nearby buildings and terrain are less likely to block
-        the low Sun during the late phase of the eclipse.
+    <main class="prose">
+      <section class="answer" aria-labelledby="quick-answer">
+        <div class="answer-sun" aria-hidden="true">☀</div>
+        <div>
+          <h2 id="quick-answer">The quick answer</h2>
+          <p>
+            <strong>Try R4 first</strong> if you want to stay near the
+            Oderstraße side. It has an excellent modeled view, but it is small
+            and mostly hard-surfaced.
+          </p>
+          <p>
+            If R4 is crowded—or nobody wants to sit on concrete—
+            <strong>head for R2</strong>. It is larger and has the same modeled
+            continuous-viewing cutoff, but it is much farther away.
+          </p>
+        </div>
+      </section>
+
+      <p class="plain-note">
+        The model answers <strong>“Can the low Sun clear the skyline?”</strong>
+        It does not know whether a place is fenced, crowded, comfortable, or
+        pleasant for a picnic. The map's visibility layer is useful for finding
+        a nearby fallback when your first choice does not work in real life.
       </p>
 
-      <h2>Colours and R labels</h2>
-      <p>
-        Polygons are labelled <strong>R1–R4</strong>
-        (<code>region_id</code>). Preference order is by
-        <code>practical_rank</code> (<strong>best first</strong>):
-      </p>
-      <p class="rank-line"><strong>R4 &gt; R2 &gt; R3 &gt; R1</strong></p>
+      <section aria-labelledby="area-guide">
+        <h2 id="area-guide">Pick by what matters to you</h2>
+        <div class="area-grid">
+          <article class="area-card area-card--best">
+            <div class="area-title">
+              <h3>R4</h3>
+              <span>Closest strong option</span>
+            </div>
+            <p><strong>Some Sun through 20:34</strong> in every exact sample.</p>
+            <ul>
+              <li>Very compact: about 0.45 ha</li>
+              <li>Convenient from the eastern entrances</li>
+              <li>Main drawback: small and largely paved</li>
+            </ul>
+          </article>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Label</th>
-            <th>Rank</th>
-            <th>Area</th>
-            <th>Samples</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>R4</strong></td>
-            <td>1 (best)</td>
-            <td>~0.45&nbsp;ha</td>
-            <td>32</td>
-          </tr>
-          <tr>
-            <td><strong>R2</strong></td>
-            <td>2</td>
-            <td>~1.33&nbsp;ha</td>
-            <td>79</td>
-          </tr>
-          <tr>
-            <td><strong>R3</strong></td>
-            <td>3</td>
-            <td>~1.50&nbsp;ha</td>
-            <td>96</td>
-          </tr>
-          <tr>
-            <td><strong>R1</strong></td>
-            <td>4</td>
-            <td>~3.66&nbsp;ha</td>
-            <td>182</td>
-          </tr>
-        </tbody>
-      </table>
+          <article class="area-card area-card--best">
+            <div class="area-title">
+              <h3>R2</h3>
+              <span>Roomier comfort backup</span>
+            </div>
+            <p><strong>Some Sun through 20:34</strong> in every exact sample.</p>
+            <ul>
+              <li>About three times the area of R4: 1.33 ha</li>
+              <li>No modeled hide-and-reappear samples</li>
+              <li>Main drawback: the long walk from Oderstraße</li>
+            </ul>
+          </article>
 
-      <p>
-        All four are
-        <em
-          >southeast practical cores; sampled, not guaranteed at every
-          point</em
-        >.
-      </p>
-      <p>
-        <strong>R4 and R2</strong> are the strongest choices: at every sample
-        point in those cores, some part of the Sun stays continuously visible
-        through <strong>20:34 CEST</strong>, with no
-        disappearance/reappearance events. A conservative planning cutoff
-        (3-minute margin) is <strong>20:31 CEST</strong> for both.
-      </p>
-      <p>
-        Eclipse maximum is at <strong>20:08 CEST</strong>. Approximate cutoffs
-        from the analysis:
-      </p>
-      <ul>
-        <li>
-          <strong>R4:</strong> full disk + margin through 20:28; any Sun through
-          20:34
-        </li>
-        <li>
-          <strong>R2:</strong> full disk + margin through 20:28:30; any Sun
-          through 20:34
-        </li>
-        <li>
-          <strong>R3:</strong> full disk + margin through 20:25; any Sun through
-          20:32:30; planning cutoff 20:29:30
-        </li>
-        <li>
-          <strong>R1:</strong> full disk + margin through 20:24:30; any Sun
-          through 20:30:30; planning cutoff 20:27:30;
-          <strong>7 sample points</strong> with intermediate hide/reappear
-        </li>
-      </ul>
+          <article class="area-card">
+            <div class="area-title">
+              <h3>R3</h3>
+              <span>Good sky, awkward land use</span>
+            </div>
+            <p>
+              <strong>Some Sun through 20:32:30</strong> in every exact sample.
+            </p>
+            <ul>
+              <li>Large on paper: about 1.50 ha</li>
+              <li>Much of the outline overlaps a dog exercise area</li>
+              <li>Use only if that setting works for your group</li>
+            </ul>
+          </article>
 
-      <h2>How the areas were derived</h2>
-      <p>
-        The analysis uses Berlin’s <strong>bDOM/DGM surface model</strong> to
-        build a local <strong>skyline</strong> around Tempelhof. For each
-        sample location it traces which directions and elevations are blocked
-        by ground, buildings, and other elevated surface, then steps through
-        the eclipse timeline to see when the Sun would dip behind that skyline.
-      </p>
-      <p>
-        Starting from high-margin seed zones, each outline is the
-        <strong>connected southeast quadrant</strong>, inset
-        <strong>10&nbsp;m</strong> from the seed edge and kept
-        <strong>≥&nbsp;20&nbsp;m</strong> from modeled observer exclusions.
-        Coverage is checked with <strong>1&nbsp;m sample points</strong> in the
-        source analysis: every <strong>10&nbsp;m</strong> cell centre lies
-        within <strong>20&nbsp;m</strong> of a sample, and boundary cells are
-        sampled. That supports a
-        <strong>practical planning claim</strong> for the outlined area—not a
-        continuous proof for every square metre.
-      </p>
+          <article class="area-card">
+            <div class="area-title">
+              <h3>R1</h3>
+              <span>Looks big, works poorly in practice</span>
+            </div>
+            <p>
+              <strong>Continuous viewing through 20:30:30</strong> at all
+              samples.
+            </p>
+            <ul>
+              <li>Largest modeled core: about 3.66 ha</li>
+              <li>Much of the useful-looking area is fenced or project land</li>
+              <li>Seven samples hide the Sun and show it again later</li>
+            </ul>
+          </article>
+        </div>
+      </section>
 
-      <h2>Limits and caveats</h2>
-      <ul>
-        <li>
-          Results apply to <strong>sampled points</strong>, not every physical
-          spot inside a polygon.
-        </li>
-        <li>
-          The model reflects the <strong>surveyed surface</strong> (terrain,
-          buildings, vegetation crowns in the bDOM), not temporary objects
-          (vehicles, scaffolding), later changes, access rules, crowds, or
-          weather.
-        </li>
-        <li>
-          <strong>R1</strong> includes sample points where the Sun briefly
-          disappears and reappears—fine for a partial glimpse, weaker for
-          uninterrupted late viewing.
-        </li>
-        <li>
-          <strong
-            >Never look at the Sun without proper eclipse filters</strong
+      <section class="timing" aria-labelledby="timing-title">
+        <h2 id="timing-title">What the times mean</h2>
+        <div class="time-row">
+          <div><strong>20:08</strong><span>Eclipse maximum</span></div>
+          <div>
+            <strong>20:28–20:28:30</strong
+            ><span>Full Sun + safety margin in R4/R2</span>
+          </div>
+          <div>
+            <strong>20:31</strong><span>Conservative planning cutoff</span>
+          </div>
+          <div>
+            <strong>20:34</strong><span>Some Sun still modeled in R4/R2</span>
+          </div>
+        </div>
+        <p>
+          “Some Sun through 20:34” means at least part of the solar disk remains
+          above the modeled skyline. It does <em>not</em> mean the full disk is
+          unobstructed until then. The 20:31 planning time deliberately leaves a
+          three-minute cushion.
+        </p>
+      </section>
+
+      <details>
+        <summary>How did the model decide this?</summary>
+        <div class="details-body">
+          <p>
+            After maximum, the Sun sinks very low toward the
+            <strong>west-northwest</strong>. The analysis traces a line from each
+            viewing sample toward the Sun and checks it against Berlin's terrain
+            and surface-height data. Buildings, raised ground, and elevated
+            vegetation can all form part of the modeled skyline.
+          </p>
+
+          <figure class="ray-figure">
+            <img
+              src="./data/region-4-ray-profile.png"
+              alt="Ray profile from the centre of R4, comparing the low solar ray with terrain and modeled obstructions over 15 kilometres"
+              width="1500"
+              height="750"
+              loading="lazy"
+            />
+            <figcaption>
+              A representative ray from R4. The orange line points toward the
+              Sun; the brown profile is the modeled ground and surface. The red
+              dot marks the obstacle that sets the local skyline. The apparent
+              huge rise is the angle of the ray stretched over 15 km—not a
+              mountain outside Neukölln.
+            </figcaption>
+          </figure>
+
+          <p>
+            The practical study evaluated <strong>389 exact locations</strong>
+            every 30 seconds from 20:08 to 20:38. Each ray used the native
+            <strong>1 m obstruction surface</strong> and five directions across
+            the solar disk. The viewing locations come from a 10 m planning
+            grid: every cell centre in a core is within 20 m of an exact sample,
+            and every boundary cell is sampled.
+          </p>
+          <p>
+            That density supports a useful area-level recommendation. It is not
+            a measurement of every square metre.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What can still make the map wrong for me?</summary>
+        <div class="details-body">
+          <ul>
+            <li>
+              Fences, locked areas, crowds, dogs, and whether you can sit
+              comfortably
+            </li>
+            <li>
+              Temporary vehicles, scaffolding, event equipment, or recent
+              changes
+            </li>
+            <li>Weather, haze, and clouds near the horizon</li>
+            <li>Your exact position between the sampled locations</li>
+          </ul>
+          <p>
+            Treat a green or late-viewing patch as a promising place to check,
+            not a guarantee. Once there, look west-northwest and make sure your
+            real horizon is open.
+          </p>
+        </div>
+      </details>
+
+      <section class="safety" aria-labelledby="safety-title">
+        <h2 id="safety-title">One non-negotiable: protect your eyes</h2>
+        <p>
+          This is a <strong>partial eclipse in Berlin</strong>, so there is no
+          safe naked-eye phase. Use undamaged eclipse glasses or a handheld
+          solar viewer that complies with <strong>ISO 12312-2</strong> whenever
+          you look directly at the Sun. Ordinary sunglasses are not enough.
+          Cameras, binoculars, and telescopes need their own solar filter on the
+          Sun-facing end.
+        </p>
+        <p>
+          <a href="https://science.nasa.gov/eclipses/safety/"
+            >NASA's eclipse viewing safety guide ↗</a
           >
-          (ISO&nbsp;12312-2). This map is not medical or safety advice beyond
-          that warning.
-        </li>
-      </ul>
+        </p>
+      </section>
 
-      <p class="note">
-        Update this page when <code>data/regions.geojson</code> or the
-        upstream practical GeoJSON / region summary changes.
+      <p class="method-note">
+        Numbers are from the 30-second, native-1 m practical southeast analysis.
+        Real-world access and surface notes were added after comparing the
+        outlines with the current park map.
       </p>
-    </article>
+    </main>
   </body>
 </html>
