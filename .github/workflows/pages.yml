@@ -39,9 +39,9 @@ jobs:
       - name: Stage static site
         run: |
           mkdir -p _site/src _site/data
-          cp index.html info.html app.js styles.css _site/
+          cp index.html info.html info.css app.js styles.css _site/
           cp src/*.js _site/src/
-          cp data/regions.geojson _site/data/
+          cp data/* _site/data/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
